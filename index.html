@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairo Tier List</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1622;
+  color: white;
+}
+
+header {
+  padding: 15px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+}
+
+.tab {
+  padding: 10px 15px;
+  background: #1e2a38;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #3b82f6;
+}
+
+.container {
+  padding: 15px;
+}
+
+.tier {
+  background: #1e2a38;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+.tier-header {
+  padding: 10px;
+  font-weight: bold;
+}
+
+.t1 { background: linear-gradient(90deg, gold, orange); }
+.t2 { background: linear-gradient(90deg, #c0c0c0, #888); }
+.t3 { background: linear-gradient(90deg, #cd7f32, #8a5a2b); }
+
+.player {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-top: 1px solid #2a3b4f;
+}
+
+.player img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  margin-right: 10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>🏆 KAIRO TIERS</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchMode('vanilla')">Vanilla</div>
+  <div class="tab" onclick="switchMode('uhc')">UHC</div>
+</div>
+
+<div class="container" id="tiers"></div>
+
+<script>
+
+const data = {
+  vanilla: {
+    "Tier 1": ["K1RBE", "Testmaster11"],
+    "Tier 2": ["PlayerA"],
+    "Tier 3": ["PlayerB","PlayerC"]
+  },
+  uhc: {
+    "Tier 1": ["ProUHC"],
+    "Tier 2": ["UHCPlayer"],
+    "Tier 3": ["NoobUHC"]
+  }
+};
+
+let current = "vanilla";
+
+function getSkin(name) {
+  return `https://mc-heads.net/avatar/${name}`;
+}
+
+function render() {
+  const container = document.getElementById("tiers");
+  container.innerHTML = "";
+
+  const tiers = data[current];
+
+  Object.keys(tiers).forEach((tier, i) => {
+    const div = document.createElement("div");
+    div.className = "tier";
+
+    const header = document.createElement("div");
+    header.className = "tier-header t" + (i+1);
+    header.innerText = "🏆 " + tier;
+
+    div.appendChild(header);
+
+    tiers[tier].forEach(player => {
+      const p = document.createElement("div");
+      p.className = "player";
+
+      p.innerHTML = `
+        <img src="${getSkin(player)}">
+        <span>${player}</span>
+      `;
+
+      div.appendChild(p);
+    });
+
+    container.appendChild(div);
+  });
+}
+
+function switchMode(mode) {
+  current = mode;
+
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  event.target.classList.add("active");
+
+  render();
+}
+
+render();
+
+</script>
+
+</body>
+</html>
+
+  
